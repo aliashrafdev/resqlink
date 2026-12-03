@@ -1,0 +1,14 @@
+✔ SOS supports missing GPS (1.774557ms)
+✔ rejects invalid GPS (0.314648ms)
+✔ victim cannot acknowledge (0.248925ms)
+✔ responder can acknowledge (0.380201ms)
+✔ rejects oversized payloads (0.264134ms)
+✔ rejects blank chat (0.229959ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.44259

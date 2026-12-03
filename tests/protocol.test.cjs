@@ -1,0 +1,10 @@
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const { isPacket } = require('../src/integration/protocol.cjs')
+const base = { version:1, id:'test', senderId:'device', senderName:'Test', role:'victim', createdAt:1, kind:'sos', category:'Medical', body:'Help', location:null }
+test('SOS supports missing GPS', () => assert.equal(isPacket(base), true))
+test('rejects invalid GPS', () => assert.equal(isPacket({...base, location:{latitude:91,longitude:1,accuracy:1,capturedAt:1}}), false))
+test('victim cannot acknowledge', () => assert.equal(isPacket({...base,kind:'ack',requestId:'request'}), false))
+test('responder can acknowledge', () => assert.equal(isPacket({...base,kind:'ack',role:'responder',requestId:'request'}), true))
+test('rejects oversized payloads', () => assert.equal(isPacket({...base,body:'a'.repeat(501)}), false))
+test('rejects blank chat', () => assert.equal(isPacket({...base,kind:'chat',body:' '}), false))

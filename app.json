@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "ResQLink",
+    "slug": "resqlink",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "platforms": ["android"],
+    "android": {
+      "package": "com.resqlink.prototype",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#091323"
+      },
+      "permissions": ["android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"]
+    },
+    "plugins": [
+      ["expo-splash-screen", {"backgroundColor":"#091323","image":"./assets/splash.png","imageWidth":144}],
+      "expo-sqlite",
+      ["expo-location", {"isAndroidBackgroundLocationEnabled":false,"isAndroidForegroundServiceEnabled":false}]
+    ]
+  }
+}
