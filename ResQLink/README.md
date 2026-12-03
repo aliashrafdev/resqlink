@@ -1,0 +1,41 @@
+# ResQLink
+Every Signal Saves a Life.
+
+An Android disaster communication prototype using React Native JavaScript, Expo SDK 54, SQLite, Location, React Navigation and Lucide.
+
+## Current delivery
+Includes onboarding, home, SOS, category picker, discovery, topology view, community messages, response desk, tracking and profile settings. Native splash assets are configured. SQLite persists identity, profile and packets. GPS requires foreground consent. The simulator supports discovery, delivery events, incoming SOS and acknowledgements. Every screen labels simulation.
+
+Real radio networking and AI classification await Account 2. This prototype requires device testing and is experimental.
+
+## Run
+Use Node 20.19+ or Node 22 LTS, JDK 17 and Android Studio with its Android SDK installed.
+
+```sh
+npm install
+npx expo install --fix
+npx expo-doctor
+npm test
+npx expo run:android
+```
+
+Expo custom development builds are required for the eventual native networking module. After installing the development build, use npm start for Metro. Initial package installation and native compilation need internet. Local data functions without internet after installation.
+
+## APK
+```sh
+npx expo prebuild --platform android
+cd android
+./gradlew assembleRelease
+```
+On Windows use gradlew.bat. The generated release APK is under android/app/build/outputs/apk/release. Review generated signing configuration before distributing. Alternatively use the preview EAS profile after authenticating to your own Expo account. No cloud build was submitted.
+
+## Handoff
+Read docs/INTEGRATION.md, docs/ARCHITECTURE.md and docs/TESTING.md.
+Account 2 owns src/services/meshService.js, messageProtocol.js, relayService.js, priorityService.js, networkAdapter.js and tests/networking/. Those paths are reserved and absent from this delivery.
+
+## Competition disclosure
+Created with ChatGPT coding assistance on December 3, 2026. Confirm your event's hacking window and organizer rules before submitting these materials. MLH standard rules require project work during the event and disclosure of AI assistance. Event-specific rules take precedence.
+https://github.com/MLH/mlh-policies/blob/main/standard-hackathon-rules.md
+
+## Data
+Messages and precise coordinates are stored in the app's local SQLite database. Database encryption, authenticated peer identities and end-to-end encryption are pending. Android backup is disabled. Uninstalling clears local data. Roles are self-selected and do not verify professional credentials.

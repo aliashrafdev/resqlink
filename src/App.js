@@ -83,7 +83,7 @@ export default function App() {
     </Card>
   }
   return <SafeAreaProvider><NavigationContainer theme={theme}><Stack.Navigator initialRouteName={app.settings.role ? 'Home' : 'Onboarding'} screenOptions={{ headerStyle: { backgroundColor: colors.background }, headerTintColor: colors.text, animation: 'slide_from_right' }}>
-    {Object.entries(screens).map(([key, Screen]) => <Stack.Screen key={key} name={key}>{props => <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.page}><Text accessibilityRole="alert" style={s.badge}>SIMULATION · Experimental prototype</Text>{app.networkError ? <Text style={s.text}>{app.networkError}</Text> : null}{Screen(props)}</ScrollView>}</Stack.Screen>)}
+    {Object.entries(screens).map(([key, Screen]) => <Stack.Screen key={key} name={key}>{props => <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.page}><Text accessibilityRole="alert" style={s.badge}>SIMULATION · Experimental prototype</Text>{app.networkError ? <Text style={s.text}>{app.networkError}</Text> : null}<Screen {...props}/></ScrollView>}</Stack.Screen>)}
   </Stack.Navigator></NavigationContainer></SafeAreaProvider>
 }
 const s = StyleSheet.create({
